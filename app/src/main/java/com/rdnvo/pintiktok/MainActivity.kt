@@ -19,12 +19,12 @@ class MainActivity : Activity() {
             setPadding(28, 32, 28, 32)
         }
         root.addView(TextView(this).apply {
-            text = "PINTIKTOK LIVE ASSISTANT"
+            text = "PINTIKTOK LIVE v9"
             textSize = 23f
             gravity = Gravity.CENTER
         })
         root.addView(TextView(this).apply {
-            text = "Cửa sổ nổi điều khiển LIVE • Chọn sản phẩm theo vị trí • Nhật ký • Tự tạm dừng khi CAPTCHA"
+            text = "Cài đặt chu kỳ ghim/bỏ ghim • Chọn sản phẩm • Nhật ký • CAPTCHA • Dừng khẩn cấp"
             textSize = 15f
             gravity = Gravity.CENTER
             setPadding(0, 20, 0, 20)
