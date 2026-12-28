@@ -11,7 +11,9 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
-
+import android.content.Intent
+import org.json.JSONObject
+import org.json.JSONArray
 
 
 
@@ -258,7 +260,7 @@ class PinAccessibilityService : AccessibilityService() {
         }, LinearLayout.LayoutParams(0, -2, 1f))
         box.addView(buttons)
         box.addView(Button(this).apply {
-            text = "DỪNG KHẨN CẤP"
+            text = "DỪNG KHẨN CẤP" 
             setBackgroundColor(0xFFB3261E.toInt()); setTextColor(0xFFFFFFFF.toInt())
             setOnClickListener {
                 prefs.edit().putBoolean("running", false).apply()
@@ -267,7 +269,11 @@ class PinAccessibilityService : AccessibilityService() {
                 setState(State.STOPPED, "ĐÃ DỪNG KHẨN CẤP")
                 log("Dừng khẩn cấp được kích hoạt")
             }
-        })
+        }) 
+        box.addView(Button(this).apply {
+    text = "CHIA SẺ LOG THỬ NGHIỆM"
+    setOnClickListener { shareLogs() }
+})
         logView = TextView(this).apply {
             textSize = 10f; maxLines = 8; setTextColor(0xFFFFFFFF.toInt())
             text = prefs.getString("logs", "") ?: ""
@@ -897,7 +903,67 @@ class PinAccessibilityService : AccessibilityService() {
         } catch (_: Exception) {}
     }
 
-    
+    private fun shareLogs() {
+    val logs = prefs.getString("logs", "") ?: ""
+
+    val diagnostics = JSONObject().apply {
+        put("app", "Pintiktok")
+        put("version", "v9")
+        put("time_ms", System.currentTimeMillis())
+        put("package", lastScreenPackage)
+        put("state", state.name)
+        put("running", prefs.getBoolean("running", false))
+        put("dry_run", dryRun)
+        put("product_index", productIndex)
+        put("target_confirmed", targetConfirmed)
+        put("action_confirmed", actionConfirmed)
+        put("setup_complete", isSetupComplete())
+        put("product_identity", currentProductIdentity)
+        put("action_signature", actionSignature)
+        put("row_bounds", JSONObject().apply {
+            put("left", targetBounds.left)
+            put("top", targetBounds.top)
+            put("right", targetBounds.right)
+            put("bottom", targetBounds.bottom)
+        })
+        put("action_bounds", JSONObject().apply {
+            put("left", actionBounds.left)
+            put("top", actionBounds.top)
+            put("right", actionBounds.right)
+            put("bottom", actionBounds.bottom)
+        })
+        put("pin_success_count", pinSuccessCount)
+        put("unpin_success_count", unpinSuccessCount)
+        put("error_count", errorCount)
+        put("last_error", lastError)
+        put("overlay_permission", Settings.canDrawOverlays(this))
+    }
+
+    val events = try {
+        JSONArray(prefs.getString("logs_json", "[]") ?: "[]")
+    } catch (_: Exception) {
+        JSONArray()
+    }
+
+    val content = """
+========== PINTIKTOK TEST LOG ==========
+$logs
+
+========== DIAGNOSTICS JSON ==========
+${diagnostics.toString(2)}
+
+========== EVENT HISTORY JSON ==========
+${events.toString(2)}
+""".trimIndent()
+
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, "Pintiktok test log")
+        putExtra(Intent.EXTRA_TEXT, content)
+    }
+
+    startActivity(Intent.createChooser(intent, "Chia sẻ log thử nghiệm"))
+    }
     private fun setState(newState: State, message: String) {
         val changed = state != newState
         state = newState
