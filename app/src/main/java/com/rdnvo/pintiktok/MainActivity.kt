@@ -123,7 +123,7 @@ class MainActivity : Activity() {
             setSingleLine(true)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             imeOptions = EditorInfo.IME_ACTION_GO
-            hint = "Dán địa chỉ TikTok LIVE"
+            hint = "Địa chỉ TikTok LIVE Manager"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
             setText(DEFAULT_LIVE_URL)
@@ -133,11 +133,11 @@ class MainActivity : Activity() {
         }
         livePanel.addView(liveUrl, LinearLayout.LayoutParams(-1, dp(48)))
         livePanel.addView(Button(this).apply {
-            text = "MỞ TRANG LIVE"
+            text = "MỞ LIVE MANAGER"
             setOnClickListener { openLiveUrl() }
         }, LinearLayout.LayoutParams(-1, dp(48)))
         livePanel.addView(TextView(this).apply {
-            text = "Đăng nhập trực tiếp nếu TikTok hỗ trợ WebView trên thiết bị. CAPTCHA cần được bạn tự giải."
+            text = "Đăng nhập TikTok Shop để mở LIVE Manager. Nếu trang không tương thích WebView, hãy dùng trình duyệt TikTok được hỗ trợ. CAPTCHA cần được bạn tự giải."
             textSize = 11f
             setTextColor(Color.LTGRAY)
         })
@@ -202,7 +202,7 @@ class MainActivity : Activity() {
     companion object {
         private const val TAB_HOME = "home"
         private const val TAB_LIVE = "live"
-        private const val DEFAULT_LIVE_URL = "https://www.tiktok.com/live"
+        private const val DEFAULT_LIVE_URL = "https://shop.tiktok.com/streamer/welcome"
         private const val KEY_TAB = "current_tab"
         private const val KEY_URL = "live_url"
     }

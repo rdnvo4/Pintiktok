@@ -32,6 +32,16 @@
 <section class="actions">
 <button class="primary" id="save">LƯU CẤU HÌNH</button><button class="secondary" id="export">XUẤT JSON</button>
 </section>
+
+<section class="card tool-card">
+<div class="section-head"><div><small>TOOL CONTROL</small><h2>Điều khiển quá trình</h2></div><span id="toolBadge" class="tag">ĐANG DỪNG</span></div>
+<div class="tool-actions">
+<button id="startTool" class="primary">▶ BẮT ĐẦU TOOL</button>
+<button id="stopTool" class="secondary" disabled>■ DỪNG TOOL</button>
+</div>
+<p id="toolStatus" class="message">Tool đang dừng. Hãy mở LIVE Manager và xác minh giao diện trước khi chạy.</p>
+<div class="notice">Ở phiên bản này, nút Bắt đầu khởi chạy phiên kiểm tra cấu hình/chạy thử trên thiết bị. Chưa tự động bấm Ghim/Bỏ ghim trên TikTok. Không tắt chế độ chạy thử cho đến khi bộ nhận diện và xác minh thao tác được triển khai, kiểm thử.</div>
+</section>
 <section class="card result"><div class="section-head"><div><small>04 / CONFIGURATION</small><h2>Trạng thái cấu hình</h2></div></div><div class="metrics"><div><small>CHẾ ĐỘ</small><b id="mode">CHẠY THỬ</b></div><div><small>SẢN PHẨM</small><b id="target">#1</b></div><div><small>CHU KỲ</small><b id="cycle">20s / 2s</b></div></div><p id="message" class="message">Cấu hình mặc định đã sẵn sàng.</p><pre id="json" hidden></pre></section>
 <footer>Pintiktok · Android WebView Foundation · v1.0</footer>
 </main><script src="app.js"></script>

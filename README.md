@@ -24,3 +24,8 @@ The existing GitHub Actions workflow builds the Android APK with JDK 17 and Andr
 - `shared/`: canonical shared configuration model.
 - `supabase/`: database/RLS starter from cross-platform foundation.
 - `pc/`: Electron shell (configuration UI foundation only).
+
+## v1.0.3 update
+- Default embedded page changed to TikTok Shop LIVE Manager (`https://shop.tiktok.com/streamer/welcome`).
+- Added Start/Stop controls for a local dry-run session.
+- Start does not yet automate pin/unpin; actual TikTok interaction is intentionally disabled until product recognition and pre/post state verification are implemented and tested.
