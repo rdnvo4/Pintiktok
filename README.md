@@ -29,3 +29,12 @@ The existing GitHub Actions workflow builds the Android APK with JDK 17 and Andr
 - Default embedded page changed to TikTok Shop LIVE Manager (`https://shop.tiktok.com/streamer/welcome`).
 - Added Start/Stop controls for a local dry-run session.
 - Start does not yet automate pin/unpin; actual TikTok interaction is intentionally disabled until product recognition and pre/post state verification are implemented and tested.
+
+## v1.0.4 Smart Monitor
+- Added WebView main-frame error and HTTP error diagnostics.
+- Handles WebView renderer termination (`onRenderProcessGone`) by replacing the renderer view and allowing manual reload.
+- Added low-memory diagnostics and cache cleanup.
+- Added a diagnostic report share action with Android/WebView version, device model, memory snapshot, last URL and recent app events.
+- Added an external-browser fallback button for TikTok LIVE Manager.
+- This version does not provide continuous ChatGPT observation. Share the exported report or use ChatGPT screen sharing where supported.
+- Renderer recovery is best-effort; repeated crashes may be caused by WebView/TikTok compatibility or device memory and cannot be guaranteed fixed by app code.
