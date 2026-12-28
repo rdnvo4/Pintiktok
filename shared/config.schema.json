@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pintiktok Shared Config",
+  "type": "object",
+  "required": [
+    "profileName",
+    "product",
+    "schedule",
+    "safety",
+    "revision"
+  ],
+  "properties": {
+    "profileName": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "selectionMode",
+        "productIndex",
+        "identityLock"
+      ],
+      "properties": {
+        "selectionMode": {
+          "enum": [
+            "ordinal"
+          ]
+        },
+        "productIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "identityLock": {
+          "type": "boolean"
+        },
+        "identityFingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "pinSeconds": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 3600
+        },
+        "unpinWaitSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "dryRun": {
+          "type": "boolean"
+        },
+        "verifyBeforeAction": {
+          "type": "boolean"
+        },
+        "verifyAfterAction": {
+          "type": "boolean"
+        },
+        "pauseOnCaptcha": {
+          "type": "boolean"
+        },
+        "stopOnUiChange": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

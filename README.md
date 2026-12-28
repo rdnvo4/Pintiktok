@@ -1,0 +1,26 @@
+# Pintiktok Web Pin – Android WebView foundation
+Version: 1.0.0 (Android app version 7.0)
+
+## UX and architecture
+- Native Android shell with two tabs: Control and TikTok LIVE.
+- Control tab loads local responsive HTML/CSS/JS from `app/src/main/assets/pintiktok/`.
+- LIVE tab loads a user-entered HTTPS TikTok URL inside Android WebView.
+- Settings are stored locally in WebView localStorage and can be exported as JSON.
+- The existing Kotlin AccessibilityService remains in the project, but this Web Pin foundation does not yet connect its pin/unpin actions to the web dashboard.
+
+## Important limitations
+- TikTok may block or limit login/LIVE management in Android WebView. This project does not bypass those restrictions. If TikTok refuses WebView login, use an official supported TikTok app/browser workflow.
+- Android WebView cookies are separate from Chrome cookies; the user may need to log in again.
+- The dashboard currently manages configuration only. It does not automatically select or pin products.
+- No TikTok private APIs, CAPTCHA bypass, or hidden endpoints are used.
+- Before adding any automation, validate the exact supported LIVE page and accessibility/DOM information, and require product identity + state verification. Keep dry-run enabled during testing.
+
+## Build
+The existing GitHub Actions workflow builds the Android APK with JDK 17 and Android SDK 35.
+
+## Files
+- `MainActivity.kt`: native tab shell and embedded LIVE WebView.
+- `assets/pintiktok/`: responsive mobile web dashboard.
+- `shared/`: canonical shared configuration model.
+- `supabase/`: database/RLS starter from cross-platform foundation.
+- `pc/`: Electron shell (configuration UI foundation only).

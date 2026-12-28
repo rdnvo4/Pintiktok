@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pintiktok PC</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div><h1>Pintiktok <small>PC</small></h1><p>Shared configuration workspace</p></div><span class="pill">Chạy thử mặc định</span></header>
+<main>
+<section class="card"><h2>Cấu hình dùng chung</h2>
+<label>Tên cấu hình<input id="profileName" value="Pintiktok LIVE"></label>
+<div class="grid">
+<label>Sản phẩm số thứ tự<input id="productIndex" type="number" min="1" max="50" value="1"></label>
+<label>Thời gian ghim (giây)<input id="pinSeconds" type="number" min="3" max="3600" value="20"></label>
+<label>Thời gian nghỉ (giây)<input id="unpinWaitSeconds" type="number" min="1" max="300" value="2"></label>
+</div>
+<label class="check"><input id="dryRun" type="checkbox" checked> Chế độ chạy thử – không gửi thao tác</label>
+<label class="check"><input id="identityLock" type="checkbox" checked> Khóa danh tính sản phẩm</label>
+<label class="check"><input id="verifyBeforeAction" type="checkbox" checked> Xác minh trước thao tác</label>
+<label class="check"><input id="verifyAfterAction" type="checkbox" checked> Xác minh sau thao tác</label>
+<label class="check"><input id="pauseOnCaptcha" type="checkbox" checked> Tạm dừng khi CAPTCHA</label>
+<button id="save">Xuất cấu hình JSON</button><pre id="output">Cấu hình chưa được xuất.</pre>
+</section>
+<section class="card"><h2>Kết nối và điều khiển</h2>
+<p>PC adapter hiện là khung nền tảng. Chưa kết nối tài khoản TikTok hoặc tự thao tác ghim.</p>
+<div class="status">● Chưa kết nối Supabase</div><div class="status">● Chưa đăng ký thiết bị</div><div class="status">● Chưa có quyền điều khiển</div>
+<p class="note">Bước kế tiếp: thêm Supabase Auth, đăng ký thiết bị và adapter cho trang LIVE được TikTok hỗ trợ. Không lưu mật khẩu/cookie trong cấu hình.</p>
+</section></main><script src="renderer.js"></script></body></html>

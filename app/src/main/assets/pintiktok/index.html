@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d121b"><title>Pintiktok Web Pin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">P</div><div><strong>Pintiktok</strong><small>WEB PIN · ANDROID</small></div></div><span class="status"><i></i> SẴN SÀNG</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">LIVE CONTROL CENTER</p><h1>Quản lý ghim<br><em>sản phẩm LIVE</em></h1><p class="sub">Cấu hình chu kỳ và kiểm tra sản phẩm trước khi thao tác.</p></div><div class="hero-icon">↗</div></section>
+<section class="card">
+<div class="section-head"><div><small>01 / TARGET</small><h2>Sản phẩm mục tiêu</h2></div><span class="tag">CẤU HÌNH</span></div>
+<div class="field"><label for="productIndex">Vị trí sản phẩm</label><div class="stepper"><button id="minus" aria-label="Giảm">−</button><input id="productIndex" type="number" min="1" max="50" value="1"><button id="plus" aria-label="Tăng">+</button></div></div>
+<div class="field"><label for="identity">Tên/đặc điểm để khóa danh tính (tùy chọn)</label><input id="identity" type="text" placeholder="Nhập tên sản phẩm để đối chiếu"></div>
+<label class="switchrow"><span><b>Khóa danh tính sản phẩm</b><small>Dừng nếu thông tin không khớp</small></span><input id="identityLock" type="checkbox" checked></label>
+</section>
+<section class="card">
+<div class="section-head"><div><small>02 / SCHEDULE</small><h2>Chu kỳ ghim</h2></div></div>
+<div class="two">
+<div class="field"><label for="pinSeconds">Thời gian ghim</label><div class="number"><input id="pinSeconds" type="number" min="3" max="3600" value="20"><span>GIÂY</span></div></div>
+<div class="field"><label for="unpinSeconds">Nghỉ sau bỏ ghim</label><div class="number"><input id="unpinSeconds" type="number" min="1" max="300" value="2"><span>GIÂY</span></div></div>
+</div>
+</section>
+<section class="card safety">
+<div class="section-head"><div><small>03 / SAFETY</small><h2>An toàn & xác minh</h2></div><span class="shield">◇</span></div>
+<label class="switchrow"><span><b>Chế độ chạy thử</b><small>Không gửi thao tác ghim/bỏ ghim</small></span><input id="dryRun" type="checkbox" checked></label>
+<label class="switchrow"><span><b>Xác minh trước và sau</b><small>Chỉ tiếp tục khi trạng thái rõ ràng</small></span><input id="verify" type="checkbox" checked></label>
+<label class="switchrow"><span><b>Tạm dừng khi CAPTCHA</b><small>Yêu cầu bạn tự giải xác minh</small></span><input id="captcha" type="checkbox" checked></label>
+<div class="notice">Bản nền tảng hiện chỉ lưu cấu hình và mở trang TikTok. Chưa tự động bấm ghim. Luôn kiểm tra đúng sản phẩm và tuân thủ xác minh của TikTok.</div>
+</section>
+<section class="actions">
+<button class="primary" id="save">LƯU CẤU HÌNH</button><button class="secondary" id="export">XUẤT JSON</button>
+</section>
+<section class="card result"><div class="section-head"><div><small>04 / CONFIGURATION</small><h2>Trạng thái cấu hình</h2></div></div><div class="metrics"><div><small>CHẾ ĐỘ</small><b id="mode">CHẠY THỬ</b></div><div><small>SẢN PHẨM</small><b id="target">#1</b></div><div><small>CHU KỲ</small><b id="cycle">20s / 2s</b></div></div><p id="message" class="message">Cấu hình mặc định đã sẵn sàng.</p><pre id="json" hidden></pre></section>
+<footer>Pintiktok · Android WebView Foundation · v1.0</footer>
+</main><script src="app.js"></script>
+</body></html>

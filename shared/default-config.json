@@ -1,0 +1,21 @@
+{
+  "profileName": "Pintiktok LIVE",
+  "revision": 1,
+  "product": {
+    "selectionMode": "ordinal",
+    "productIndex": 1,
+    "identityLock": true,
+    "identityFingerprint": null
+  },
+  "schedule": {
+    "pinSeconds": 20,
+    "unpinWaitSeconds": 2
+  },
+  "safety": {
+    "dryRun": true,
+    "verifyBeforeAction": true,
+    "verifyAfterAction": true,
+    "pauseOnCaptcha": true,
+    "stopOnUiChange": true
+  }
+}
