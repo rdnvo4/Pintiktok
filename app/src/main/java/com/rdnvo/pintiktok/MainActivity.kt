@@ -1,6 +1,8 @@
 package com.rdnvo.pintiktok
+
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
@@ -9,16 +11,50 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 class MainActivity : Activity() {
- private val prefs by lazy { getSharedPreferences("pin_helper", MODE_PRIVATE) }
- override fun onCreate(savedInstanceState: Bundle?) {
-  super.onCreate(savedInstanceState)
-  val box=LinearLayout(this).apply { orientation=1; gravity=Gravity.CENTER; setPadding(28,32,28,32) }
-  box.addView(TextView(this).apply { text="TikTok LIVE Pin Helper"; textSize=23f; gravity=Gravity.CENTER })
-  box.addView(TextView(this).apply { text="Bật Trợ năng, mở TikTok LIVE và mở danh sách sản phẩm trước khi START. Công cụ tìm nút Ghim/Bỏ ghim có nhãn rõ ràng. CAPTCHA sẽ làm công cụ tạm dừng để bạn tự xử lý."; textSize=15f; setPadding(0,24,0,24) })
-  box.addView(Button(this).apply { text="1. Bật quyền Trợ năng"; setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } })
-  box.addView(Button(this).apply { text="START – Bắt đầu"; setOnClickListener { prefs.edit().putBoolean("running",true).putBoolean("paused",false).apply() } })
-  box.addView(Button(this).apply { text="STOP – Dừng"; setOnClickListener { prefs.edit().putBoolean("running",false).putBoolean("paused",false).apply() } })
-  box.addView(Button(this).apply { text="Tiếp tục sau khi tự xử lý CAPTCHA"; setOnClickListener { prefs.edit().putBoolean("paused",false).putBoolean("running",true).apply() } })
-  setContentView(box)
- }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(28, 32, 28, 32)
+        }
+        root.addView(TextView(this).apply {
+            text = "PINTIKTOK LIVE ASSISTANT"
+            textSize = 23f
+            gravity = Gravity.CENTER
+        })
+        root.addView(TextView(this).apply {
+            text = "Cửa sổ nổi điều khiển LIVE • Chọn sản phẩm theo vị trí • Nhật ký • Tự tạm dừng khi CAPTCHA"
+            textSize = 15f
+            gravity = Gravity.CENTER
+            setPadding(0, 20, 0, 20)
+        })
+        root.addView(Button(this).apply {
+            text = "1. Cấp quyền cửa sổ nổi"
+            setOnClickListener {
+                if (!Settings.canDrawOverlays(this@MainActivity)) {
+                    startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName")))
+                }
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "2. Bật quyền Trợ năng"
+            setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        })
+        root.addView(Button(this).apply {
+            text = "3. Mở TikTok"
+            setOnClickListener {
+                val launch = packageManager.getLaunchIntentForPackage("com.ss.android.ugc.trill")
+                    ?: packageManager.getLaunchIntentForPackage("com.zhiliaoapp.musically")
+                if (launch != null) startActivity(launch)
+            }
+        })
+        root.addView(TextView(this).apply {
+            text = "Sau khi cấp hai quyền, mở TikTok LIVE. Cửa sổ Pintiktok sẽ xuất hiện khi dịch vụ Trợ năng được bật."
+            textSize = 13f
+            setPadding(0, 18, 0, 0)
+        })
+        setContentView(root)
+    }
 }
