@@ -9,6 +9,8 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
+import android.view.MotionEvent
+import android.widget.Toast
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.content.Intent
@@ -936,7 +938,7 @@ class PinAccessibilityService : AccessibilityService() {
         put("unpin_success_count", unpinSuccessCount)
         put("error_count", errorCount)
         put("last_error", lastError)
-        put("overlay_permission", Settings.canDrawOverlays(this))
+        put("overlay_permission", Settings.canDrawOverlays(this@PinAccessibilityService))
     }
 
     val events = try {
