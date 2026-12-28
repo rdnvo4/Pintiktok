@@ -857,15 +857,6 @@ class PinAccessibilityService : AccessibilityService() {
         try { marker?.let { wm.updateViewLayout(it, p) } } catch (_: Exception) {}
     }
 
-    // Keep the orange action marker attached to the detected Pin/Unpin control.
-    private fun moveActionMarker(bounds: Rect) {
-        val p = actionMarkerParams ?: return
-        if (bounds.isEmpty) return
-        p.x = bounds.left.coerceAtLeast(0)
-        p.y = (bounds.centerY() - 24).coerceAtLeast(0)
-        try { actionMarker?.let { wm.updateViewLayout(it, p) } } catch (_: Exception) {}
-    }
-
     private fun setState(newState: State, message: String) {
         val changed = state != newState
         state = newState
