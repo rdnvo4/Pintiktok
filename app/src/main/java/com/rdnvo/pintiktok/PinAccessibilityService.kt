@@ -933,13 +933,6 @@ class PinAccessibilityService : AccessibilityService() {
         private const val CAPTCHA_CLEAR_STABLE_MS = 5_000L
     }
 }
-private fun moveActionMarker(bounds: Rect) {
-    val p = actionMarkerParams ?: return
-    if (bounds.isEmpty) return
-    p.x = bounds.left.coerceAtLeast(0)
-    p.y = (bounds.centerY() - 24).coerceAtLeast(0)
-    try { actionMarker?.let { wm.updateViewLayout(it, p) } } catch (_: Exception) {}
-}
 
 
 
