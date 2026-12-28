@@ -878,13 +878,26 @@ class PinAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun moveDot(bounds: Rect) {
+        private fun moveDot(bounds: Rect) {
         val p = markerParams ?: return
         p.x = bounds.left.coerceAtLeast(0)
         p.y = (bounds.centerY() - 24).coerceAtLeast(0)
-        try { marker?.let { wm.updateViewLayout(it, p) } } catch (_: Exception) {}
+        try {
+            marker?.let { wm.updateViewLayout(it, p) }
+        } catch (_: Exception) {}
     }
 
+    private fun moveActionMarker(bounds: Rect) {
+        val p = actionMarkerParams ?: return
+        if (bounds.isEmpty) return
+        p.x = bounds.left.coerceAtLeast(0)
+        p.y = (bounds.centerY() - 24).coerceAtLeast(0)
+        try {
+            actionMarker?.let { wm.updateViewLayout(it, p) }
+        } catch (_: Exception) {}
+    }
+
+    
     private fun setState(newState: State, message: String) {
         val changed = state != newState
         state = newState
